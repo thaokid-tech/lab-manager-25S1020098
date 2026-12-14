@@ -7,7 +7,12 @@ thiet_bi = [
 ]
 
 def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
-    pass
+    for tb in thiet_bi:
+        if tb["ma"] == ma_tb:
+            if tb["nguoi_muon"] is not None:
+                return False
+   
+   
 
 def xem_dang_muon():
     pass
