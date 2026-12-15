@@ -29,7 +29,16 @@ def xem_dang_muon():
 
 
 def tra_thiet_bi(ma_tb, so_ngay_giu):
-    pass
+    for tb in thiet_bi:
+        if tb["ma"] == ma_tb:
+            if tb["nguoi_muon"] is None:
+                return -1
+            overdue_days = so_ngay_giu - tb["so_ngay"]
+            fine = overdue_days * MUC_PHAT if overdue_days > 0 else 0
+            tb["nguoi_muon"] = None
+            tb["so_ngay"] = 0
+            return fine
+    return -1
 
 if __name__ == "__main__":
     print("quan ly thiet bi phong lab")
